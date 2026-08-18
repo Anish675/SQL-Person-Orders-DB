@@ -195,6 +195,53 @@ ON p.person_id = o.person_id
 WHERE o.amount > 28000 
 ORDER BY o.amount DESC 
 
+select sum(spend_amount) from person_info; 
+== 
+select city, sum(spend_amount)  
+from person_info 
+group by city 
+== 
+select city,sum(spend_amount) 
+from person_info 
+group by city 
+having sum(spend_amount)>5000 
+== 
+select city,state,to_char(avg(spend_amount),'FM9,99,999') as average_spend_amount  
+from person_info  
+where spend_amount>1000
+group by city,state 
+having avg(spend_amount)>2000 
+== 
+select concat(p.firstname,'',p.lastname),p.city,p.area, to_char(avg(p.spend_amount),'FM9,99,999') AS average_spend_amount, 
+       o.category,o.product_name,o.status 
+FROM person_info p 
+INNER JOIN orders o 
+ON o.person_id = o.person_id  
+Where o.status = 'delivered'
+group by p.firstname,p.lastname,p.city,p.area,o.category,o.product_name,o.status 
+
+
+select to_char(sum(spend_amount),'FM9,99,999') from person_info; 
+
+select city, to_char(avg(spend_amount),'FM9,99,999') AS Average_Amount  
+From person_info
+group by city 
+
+select state,to_char(Sum(spend_amount),'FM9,99,999') 
+From person_info 
+group by state 
+
+select category,status,to_char(Sum(order_amount),'FM9,99,999') as Total_amount 
+from orders 
+group by category,status 
+
+select min(order_amount) 
+from orders   
+
+select category, to_char(min(order_amount),'FM9,99,999') AS minimum_amount 
+from orders 
+where order_amount > 70 
+group by category
 
 
 
